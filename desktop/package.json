@@ -1,0 +1,76 @@
+{
+  "name": "jcode-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop UI for jcode (unofficial fork client)",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "start": "electron .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/state.test.ts",
+    "dist": "vite build && electron-builder --win nsis",
+    "dist:dir": "vite build && electron-builder --win dir"
+  },
+  "dependencies": {
+    "@1jehuang/jcode-sdk": "file:../sdk/typescript",
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/space-grotesk": "5.3.1",
+    "@huggingface/transformers": "4.3.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
+  },
+  "author": "John Nasr",
+  "build": {
+    "appId": "dev.jcode.desk",
+    "productName": "jcode desk",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "build/icon.png",
+      "package.json",
+      "!node_modules/onnxruntime-web/**",
+      "!node_modules/onnxruntime-node/bin/napi-v*/{darwin,linux}/**",
+      "!node_modules/onnxruntime-node/bin/napi-v*/win32/arm64/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../target/release/jcode.exe",
+        "to": "bin/jcode.exe"
+      },
+      {
+        "from": "../target/release/jcode-harness-api-bridge.exe",
+        "to": "bin/jcode-harness-api-bridge.exe"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**",
+      "node_modules/sharp/**",
+      "node_modules/@img/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

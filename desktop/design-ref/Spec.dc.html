@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assistant HUD — Spec sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0B0D}
+a{color:#5CE1E6}a:hover{color:#9BEFF2}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1180px; box-sizing: border-box; padding: 56px 64px; background: #0A0B0D; color: #ECEEF1; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 40px">
+
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #1F2329; padding-bottom: 24px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #80878F">Implementation reference</span>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">Assistant HUD · Tokens &amp; components</h1>
+    </div>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #80878F">dark theme · v1</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+
+    <!-- Colors -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #A9AFB8">Color</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; border-radius: 12px; background: #0A0B0D; border: 1px solid #22262D"></div><span style="font-size: 12px; font-weight: 500">bg</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">#0A0B0D</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; border-radius: 12px; background: #0D0E11; border: 1px solid #22262D"></div><span style="font-size: 12px; font-weight: 500">surface-sunken</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">#0D0E11</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; border-radius: 12px; background: #111317; border: 1px solid #22262D"></div><span style="font-size: 12px; font-weight: 500">surface</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">#111317</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; border-radius: 12px; background: #171A1F; border: 1px solid #22262D"></div><span style="font-size: 12px; font-weight: 500">surface-raised</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">#171A1F</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; border-radius: 12px; background: #22262D"></div><span style="font-size: 12px; font-weight: 500">border</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">#22262D</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; border-radius: 12px; background: #ECEEF1"></div><span style="font-size: 12px; font-weight: 500">text</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">#ECEEF1</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; border-radius: 12px; background: #A9AFB8"></div><span style="font-size: 12px; font-weight: 500">text-secondary</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">#A9AFB8</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; border-radius: 12px; background: #80878F"></div><span style="font-size: 12px; font-weight: 500">text-muted</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">#80878F</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; border-radius: 12px; background: #5CE1E6"></div><span style="font-size: 12px; font-weight: 500">accent</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">#5CE1E6</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; border-radius: 12px; background: #5DD39E"></div><span style="font-size: 12px; font-weight: 500">success</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">#5DD39E</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; border-radius: 12px; background: #F2B25C"></div><span style="font-size: 12px; font-weight: 500">warning / thinking</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">#F2B25C</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 64px; border-radius: 12px; background: #F27A6B"></div><span style="font-size: 12px; font-weight: 500">error</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">#F27A6B</span></div>
+      </div>
+    </section>
+
+    <!-- Type -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #A9AFB8">Typography</h2>
+      <div style="display: flex; flex-direction: column; border: 1px solid #1F2329; border-radius: 16px; background: #111317">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 20px; border-bottom: 1px solid #1C2026"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">Display / title</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">Space Grotesk 600 · 26/32</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 20px; border-bottom: 1px solid #1C2026"><span style="font-size: 15px; line-height: 1.6">Assistant response body</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">Inter 400 · 15/24</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 20px; border-bottom: 1px solid #1C2026"><span style="font-size: 13px; font-weight: 600">Panel heading</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">Inter 600 · 13/18</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 20px; border-bottom: 1px solid #1C2026"><span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 500">142 ms</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">JetBrains Mono 500 · 22 · metrics</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 20px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #A9AFB8">Eyebrow label</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F">Mono 400 · 11 · +0.12em · caps</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+
+    <!-- Components -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #A9AFB8">Buttons &amp; chips</h2>
+      <div style="border: 1px solid #1F2329; border-radius: 16px; background: #111317; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+          <button style="height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #5CE1E6; color: #0A0B0D; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Primary</button>
+          <button style="height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid #262B33; background: #171A1F; color: #ECEEF1; font-family: Inter, sans-serif; font-size: 14px; cursor: pointer">Secondary</button>
+          <button aria-label="Icon button" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #22262D; background: transparent; color: #A9AFB8; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+          </button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+          <button style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #262B33; background: transparent; color: #C9CED5; font-family: Inter, sans-serif; font-size: 13px; cursor: pointer">Suggestion chip</button>
+          <span style="height: 28px; display: flex; align-items: center; padding: 0 10px; border-radius: 8px; background: #171A1F; border: 1px solid #22262D; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AFB8">tag</span>
+          <span style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #22262D; font-size: 12px; font-weight: 500"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5DD39E"></span>Online</span>
+        </div>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F; line-height: 1.6">min target 44px · radius 12 (buttons) · 999 (chips) · hover: border #3A404A</span>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #A9AFB8">Assistant states</h2>
+      <div style="border: 1px solid #1F2329; border-radius: 16px; background: #111317; padding: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div style="padding: 14px; border-radius: 12px; background: #0D0E11; border: 1px solid #1C2026; display: flex; align-items: center; gap: 10px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 2px solid #8D949E; box-sizing: border-box"></span><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600; color: #A9AFB8">Idle</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #80878F">static, muted</span></div></div>
+        <div style="padding: 14px; border-radius: 12px; background: #0D0E11; border: 1px solid #1C2026; display: flex; align-items: center; gap: 10px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 2px solid #5CE1E6; box-sizing: border-box"></span><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600; color: #5CE1E6">Listening</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #80878F">bars follow mic level</span></div></div>
+        <div style="padding: 14px; border-radius: 12px; background: #0D0E11; border: 1px solid #1C2026; display: flex; align-items: center; gap: 10px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 2px dashed #F2B25C; box-sizing: border-box"></span><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600; color: #F2B25C">Thinking</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #80878F">slow ring rotation</span></div></div>
+        <div style="padding: 14px; border-radius: 12px; background: #0D0E11; border: 1px solid #1C2026; display: flex; align-items: center; gap: 10px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #5CE1E6"></span><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600; color: #5CE1E6">Speaking</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #80878F">bars follow TTS output</span></div></div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #A9AFB8">Data</h2>
+      <div style="border: 1px solid #1F2329; border-radius: 16px; background: #111317; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="padding: 14px; border-radius: 14px; background: #0D0E11; border: 1px solid #1C2026; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 11px; color: #80878F">Stat tile</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 500">38<span style="font-size: 12px; color: #80878F">%</span></span>
+          <div style="height: 4px; border-radius: 2px; background: #1F2329"><div style="width: 38%; height: 4px; border-radius: 2px; background: #5CE1E6"></div></div>
+        </div>
+        <div style="display: flex; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="color: #80878F">18:56</span><span style="color: #C9CED5">Log row · mono 12/18</span></div>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #80878F; line-height: 1.6">progress track 4px · fill = accent, amber when running, green when done</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Layout spec -->
+  <section style="display: flex; flex-direction: column; gap: 16px">
+    <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #A9AFB8">Layout &amp; spacing</h2>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px">
+      <div style="padding: 16px; border-radius: 14px; border: 1px solid #1F2329; background: #111317; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; color: #80878F">Spacing scale</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">4 · 8 · 12 · 16 · 20 · 24</span></div>
+      <div style="padding: 16px; border-radius: 14px; border: 1px solid #1F2329; background: #111317; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; color: #80878F">Radius</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">8 · 12 · 14 · 20</span></div>
+      <div style="padding: 16px; border-radius: 14px; border: 1px solid #1F2329; background: #111317; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; color: #80878F">Nav rail</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">76px · icons 20</span></div>
+      <div style="padding: 16px; border-radius: 14px; border: 1px solid #1F2329; background: #111317; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; color: #80878F">Columns</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">core 2fr · side 1fr</span></div>
+      <div style="padding: 16px; border-radius: 14px; border: 1px solid #1F2329; background: #111317; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; color: #80878F">Panel</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">pad 20 · gap 20 · 1px border</span></div>
+      <div style="padding: 16px; border-radius: 14px; border: 1px solid #1F2329; background: #111317; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; color: #80878F">Breakpoint</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">&lt;720 rail → top bar</span></div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
